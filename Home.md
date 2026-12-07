@@ -131,7 +131,7 @@
 
 ## 6. **Board power up and booting** ##
 
-   > Connect the power supply to `<POWER-CONNECTOR>`, connect USB cable on serial interface `<UART-CONNECTOR>`
+   > Connect the power supply to `J25`, connect USB cable on serial interface `J7`
 
 ```
 Uart settings

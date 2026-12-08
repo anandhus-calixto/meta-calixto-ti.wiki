@@ -89,7 +89,7 @@
 
 >Yocto Generated Images will be in the following directory: 
 
-    ls calixto_workdir/build/arago-tmp/deploy/images/<MACHINE>
+    ls calixto_workdir/build/deploy-ti/images/<MACHINE>
 
 ## 4. Booting
 
@@ -121,7 +121,7 @@
 
 >Execute the SDK installation script and select the appropriate installation directory.
 
-    cd calixto_workdir/build/arago-tmp/deploy/sdk/
+    cd calixto_workdir/build/deploy-ti/sdk/
 >
     ./<SDK-INSTALLER>.sh
 
@@ -131,25 +131,16 @@
 
 ## 6. **Board power up and booting** ##
 
-   > Connect the power supply to `J25`, connect USB cable on serial interface `J7`
+   > Connect the 12V DC power supply to `J25`, connect USB cable on serial interface `J7`
 
 ```
 Uart settings
 --------------------
-Console   : main UART0 (ttyS2)
 Baud rate : 115200
 Data bits : 8
 parity    : None
 Stop bits : 1
 ```
-
->Expected U-Boot output
-
-```
-Model: Calixto AM64x Optima 1GB
-DRAM:  1 GiB
-```
-
 ```
 Login details
 ---------------------

@@ -11,7 +11,7 @@ This page shows how to:
 
    | Item | Details |
    | :--- | :--- |
-   | Boards | 2 x AM64x Optima, running 'calixto-default-image' |
+   | Boards | 2 x AM64x Optima, running `calixto-default-image` |
    | Cables | 2 x Ethernet cables (Cat5 or above) |
    | Console | Serial console of both boards, 115200 8N1 |
    | Ports | `eth1` and `eth2` (PRU-ICSSG) |

@@ -11,10 +11,10 @@ This page shows how to:
 
    | Item | Details |
    | :--- | :--- |
-   | Boards | 2 x AM64x Optima, running the same image |
-   | Cables | 2 x Ethernet cables (Cat5e or better) |
+   | Boards | 2 x AM64x Optima, running 'calixto-default-image' |
+   | Cables | 2 x Ethernet cables (Cat5 or above) |
    | Console | Serial console of both boards, 115200 8N1 |
-   | Ports | `eth1` and `eth2` (PRU-ICSSG). `eth0` is not used |
+   | Ports | `eth1` and `eth2` (PRU-ICSSG) |
 
 >The two boards are called **Board A** and **Board B** below.
 
@@ -40,7 +40,7 @@ This page shows how to:
 
 >[!Important]
 >
->Do not connect either port to an office network or an ordinary switch. All ports in the ring must belong to HSR devices.
+>Do not connect either port to an ordinary switch. All ports in the ring must belong to HSR devices.
 
 >For a ring with three or more boards, connect `eth2` of each board to `eth1` of the next board, and `eth2` of the last board back to `eth1` of the first. Give each board its own address.
 

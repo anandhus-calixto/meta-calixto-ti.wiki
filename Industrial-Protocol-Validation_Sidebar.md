@@ -1,3 +1,4 @@
+**[[Industrial Protocol Validation]]**
 | Protocol | Test page |
 | :--- | :--- |
 | CAN-FD | [[CAN FD Test]] |

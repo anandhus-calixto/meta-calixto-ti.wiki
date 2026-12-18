@@ -217,9 +217,10 @@ ip link set eth2 up
 
 >Expected: `0% packet loss`. Then start the fast ping:
 
-    ping -i 0.01 -w 60 192.168.20.2 | awk '/icmp_seq/ {n++; split($5,a,"="); if (n%100==0) {print "sent", a[2], "received", n; fflush()}} /packet loss|rtt/'
+    ping -i 0.1 -w 60 192.168.20.2
 
->This sends a ping every 10 ms for 60 seconds and prints one line per second. If no data is lost, `sent` and `received` stay equal. The summary at the end shows the total loss.
+
+>This sends a ping every 10 ms for 60 seconds. The summary at the end shows the total loss.
 
 >While it runs, pull the cables one at a time as in 5.3.
 
@@ -239,22 +240,8 @@ ip link set eth2 up
 
     iperf3 -c 192.168.20.2 -t 20
 
->Compare the CPU load with the result from 5.4.
 
-## 7. Reference results
-
->Measured between two AM64x Optima boards with kernel 6.18.38. In the offload test, offload was on for Board A only.
-
-   | Test | Software | Offload (Board A) |
-   | :--- | :--- | :--- |
-   | CPU load on Board A during iperf3 | about 67% | about 41% |
-   | Cable pull, ping every 10 ms | 0% loss | 0% loss |
-   | Longest ping time | 1.07 ms | 0.65 ms |
-   | iperf3, Board A to Board B | 319 to 322 Mbit/s | 322 Mbit/s |
-
->Offload lowers the CPU load on Board A. The speed stays about the same because Board B still runs HSR in software and limits the speed.
-
-## 8. Return to normal Ethernet
+## 7. Return to normal Ethernet
 
 >Run on both boards.
 
@@ -269,7 +256,7 @@ ethtool -K eth2 hsr-fwd-offload off hsr-dup-offload off hsr-tag-ins-offload off 
 
 >`eth2` still has the MAC address of `eth1` after this. Reboot the board to restore it. None of the settings on this page are saved, so a reboot alone also returns the board to normal Ethernet.
 
-## 9. Troubleshooting
+## 8. Troubleshooting
 
    | Problem | Check |
    | :--- | :--- |
@@ -278,9 +265,5 @@ ethtool -K eth2 hsr-fwd-offload off hsr-dup-offload off hsr-tag-ins-offload off 
    | Data is lost when one cable is pulled | The other cable or port is faulty. Test with each cable on its own |
    | Offload shows `on` but the log has no `pruhsr` line | `hsr0` was not created again after offload was turned on. Repeat section 6 from 6.1 |
    | Ports do not come up with offload | The `pruhsr` firmware is missing (section 3). See `dmesg` |
-
-## 10. Reference
-
-- [TI Processor SDK AM64x: HSR Offload](https://software-dl.ti.com/processor-sdk-linux/esd/AM64X/latest/exports/docs/linux/Foundational_Components/Kernel/Kernel_Drivers/Network/HSR_Offload.html)
 
 Go Back to [HOME](https://github.com/eaglelinuxplatform/meta-calixto-ti/wiki)

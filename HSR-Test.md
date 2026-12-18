@@ -119,14 +119,18 @@ MAC-Address-A,    MAC-Address-B,    time_in[A], time_in[B], Address-B port, DAN-
 
 ### 5.3 Pull a cable
 
->On Board A, start a fast ping for 90 seconds:
+>On Board A, start a fast ping:
 
-    ping -i 0.01 -w 90 -q 192.168.20.2
+    ping -i 0.01 -w 60 192.168.20.2 | awk '/icmp_seq/ {n++; split($5,a,"="); if (n%100==0) {print "sent", a[2], "received", n; fflush()}} /packet loss|rtt/'
+
+>This sends a ping every 10 ms for 60 seconds and prints one line per second. If no data is lost, `sent` and `received` stay equal. The summary at the end shows the total loss.
 
 >While it runs:
 >1. Unplug the `eth2` cable, wait 10 seconds, and plug it back in.
->2. Wait 10 seconds for the link to return.
+>2. Wait until the console shows `eth2: Link is Up`, then wait 5 more seconds.
 >3. Unplug the `eth1` cable, wait 10 seconds, and plug it back in.
+
+>Start step 1 right after the ping starts, so both cable pulls fit in the 60 seconds.
 
 >[!Important]
 >
@@ -213,7 +217,9 @@ ip link set eth2 up
 
 >Expected: `0% packet loss`. Then start the fast ping:
 
-    ping -i 0.01 -w 90 -q 192.168.20.2
+    ping -i 0.01 -w 60 192.168.20.2 | awk '/icmp_seq/ {n++; split($5,a,"="); if (n%100==0) {print "sent", a[2], "received", n; fflush()}} /packet loss|rtt/'
+
+>This sends a ping every 10 ms for 60 seconds and prints one line per second. If no data is lost, `sent` and `received` stay equal. The summary at the end shows the total loss.
 
 >While it runs, pull the cables one at a time as in 5.3.
 
@@ -242,7 +248,7 @@ ip link set eth2 up
    | Test | Software | Offload (Board A) |
    | :--- | :--- | :--- |
    | CPU load on Board A during iperf3 | about 67% | about 41% |
-   | Cable pull, ping every 10 ms for 90 s | 0% loss | 0% loss |
+   | Cable pull, ping every 10 ms | 0% loss | 0% loss |
    | Longest ping time | 1.07 ms | 0.65 ms |
    | iperf3, Board A to Board B | 319 to 322 Mbit/s | 322 Mbit/s |
 

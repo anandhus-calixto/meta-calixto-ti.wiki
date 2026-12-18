@@ -121,9 +121,9 @@ MAC-Address-A,    MAC-Address-B,    time_in[A], time_in[B], Address-B port, DAN-
 
 >On Board A, start a fast ping:
 
-    ping -i 0.01 -w 60 192.168.20.2 | awk '/icmp_seq/ {n++; split($5,a,"="); if (n%100==0) {print "sent", a[2], "received", n; fflush()}} /packet loss|rtt/'
+    ping -i 0.1 -w 60 192.168.20.2
 
->This sends a ping every 10 ms for 60 seconds and prints one line per second. If no data is lost, `sent` and `received` stay equal. The summary at the end shows the total loss.
+>This sends a ping every 10 ms for 60 seconds. The summary at the end shows the total loss.
 
 >While it runs:
 >1. Unplug the `eth2` cable, wait 10 seconds, and plug it back in.

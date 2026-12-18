@@ -105,7 +105,6 @@ ip link set eth2 up
 ### 5.2 Check that the boards see each other
 
 ```
-mount | grep -q debugfs || mount -t debugfs none /sys/kernel/debug
 cat /sys/kernel/debug/hsr/hsr0/node_table
 ```
 
@@ -114,7 +113,7 @@ cat /sys/kernel/debug/hsr/hsr0/node_table
 ```
 Node Table entries for (HSR) device
 MAC-Address-A,    MAC-Address-B,    time_in[A], time_in[B], Address-B port, DAN-H
-02:00:00:00:00:02 00:00:00:00:00:00   ffff1954,   ffff1954,              0,     1
+02:f0:3a:ba:11:3d 00:00:00:00:00:00  100041b3c,  100041b3c,              0,     1
 ```
 
 ### 5.3 Pull a cable

@@ -16,12 +16,7 @@ This page shows how to:
    | Console | Serial console of both boards, 115200 8N1 |
    | Ports | `eth1` and `eth2` (PRU-ICSSG) |
 
->The two boards are called **Board A** and **Board B** below.
-
-   | Board | HSR address |
-   | :--- | :--- |
-   | Board A | `192.168.20.1` |
-   | Board B | `192.168.20.2` |
+>The two boards are called **Board A** and **Board B**.
 
 >[!Note]
 >
